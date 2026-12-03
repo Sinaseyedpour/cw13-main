@@ -3,6 +3,8 @@ package util;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.Persistence;
+import repository.*;
+import service.MemberService;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -19,16 +21,20 @@ public class ApplicationContext {
     private void initializingBean() {
         registerBean(EntityManagerFactory.class, createEntityManagerFactory());
         registerBean(EntityManager.class, createEntityManager());
-        registerBean(TransactionManager.class, createTransactionManager());
-        registerBean(TransactionRepository.class, createTransactionRepository());
-        registerBean(AccountRepository.class, createAccountRepository());
-        registerBean(AccountFactory.class, createAccountFactory());
-        registerBean(TransactionFactory.class, createTransactionFactory());
-        registerBean(Console.class, createSystemConsole());
-        registerBean(AdminMenu.class, createAdminMenu());
-        registerBean(OwnerMenu.class, createOwnerMenu());
-        registerBean(MainMenu.class, createMainMenu());
+        //registerBean(TransactionManager.class, createTransactionManager());
+        registerBean(MemberService.class,createMemberService());
+       }
+
+    private MemberService createMemberService(){
+        EntityManager em = (EntityManager) getBean(MemberService.class);
+        TransactionManager transactionManager=new TransactionManager(em);
+        MemberRepository memberRepository = new MemberRepositoryImpl(em);
+        LoanRepository loanRepository = new LoanRepositoryImpl(em);
+        MemberService memberService = new MemberService(memberRepository, loanRepository,em,transactionManager);
+
+        return memberService;
     }
+
 
     private EntityManager createEntityManager() {
         EntityManager entityManager = (EntityManager) beans.get(EntityManager.class);
