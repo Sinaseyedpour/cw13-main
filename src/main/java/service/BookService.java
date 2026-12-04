@@ -8,9 +8,9 @@ import util.TransactionManager;
 
 public class BookService {
 
-    private final EntityManager entityManager;
-    private final TransactionManager transactionManager;
-    private final BookRepository bookRepository;
+    protected final EntityManager entityManager;
+    protected final TransactionManager transactionManager;
+    protected final BookRepository bookRepository;
 
     public BookService(EntityManager entityManager, BookRepository bookRepository,TransactionManager transactionManager) {
 
@@ -24,13 +24,7 @@ public class BookService {
         if (fetchBook != null) {
             throw new IllegalArgumentException("already exists");
         }
-        transactionManager.execute(
-                () -> {
-                    bookRepository.save(book);
-                    return book;
-                }
-        );
-
+        bookRepository.save(book);
 
     }
 }

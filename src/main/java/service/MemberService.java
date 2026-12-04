@@ -7,10 +7,10 @@ import repository.MemberRepository;
 import util.TransactionManager;
 
 public class MemberService {
-    private final MemberRepository memberRepository;
-    private final LoanRepository loanRepository;
-    private final EntityManager entityManager;
-    private final TransactionManager transactionManager;
+    protected final MemberRepository memberRepository;
+    protected final LoanRepository loanRepository;
+    protected final EntityManager entityManager;
+    protected final TransactionManager transactionManager;
 
 
     public MemberService(MemberRepository memberRepository, LoanRepository loanRepository,
@@ -26,12 +26,8 @@ public class MemberService {
         if (existingMember != null) {
             throw new IllegalArgumentException("Email already registered");
         }
-        transactionManager.execute(
-                () -> {
-                    memberRepository.save(member);
-                    return null;
-                }
-        );
+        memberRepository.save(member);
+
     }
 
     public void deleteAccount(Integer memberId) {
